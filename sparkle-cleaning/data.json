@@ -1,0 +1,26 @@
+{
+  "business": "Sparkle & Co. Home Cleaning",
+  "tagline": "Recurring and one-time house cleaning in Austin, TX",
+  "phone": "512-555-0199",
+  "email": "book@sparkleandco.example",
+  "address": "4501 Burnet Rd #210, Austin, TX 78756",
+  "hours": "Mon–Sat, 7:30am–6pm",
+  "packages": [
+    {"name": "Standard Clean", "price": "$129", "unit": "starting, 2 bed / 1 bath", "desc": "Kitchen, bathrooms, dusting, vacuum and mop throughout."},
+    {"name": "Deep Clean", "price": "$249", "unit": "starting", "desc": "Everything in Standard plus baseboards, inside microwave, cabinet fronts and detailed scrubbing."},
+    {"name": "Move In / Move Out", "price": "$299", "unit": "starting", "desc": "Empty-home clean including inside cabinets, fridge and oven."}
+  ],
+  "addons": ["Inside oven (+$35)", "Inside fridge (+$35)", "Interior windows (+$5/window)", "Laundry fold (+$25/load)"],
+  "frequency": "Save 15% weekly, 10% bi-weekly, 5% monthly.",
+  "faq": [
+    {"q": "Do I need to be home?", "a": "No. Most clients leave a key or door code."},
+    {"q": "Do you bring supplies?", "a": "Yes, all supplies and equipment are included. Eco-friendly products on request."},
+    {"q": "Are you insured?", "a": "Yes. Bonded and insured, and every cleaner is background-checked."}
+  ],
+  "social": {
+    "facebook": "https://www.facebook.com/SparkleAndCoATX/",
+    "instagram": "https://www.instagram.com/sparkleandco.atx/",
+    "tiktok": "https://www.tiktok.com/@sparkleandcoatx",
+    "yelp": "https://www.yelp.com/biz/sparkle-and-co-home-cleaning-austin"
+  }
+}

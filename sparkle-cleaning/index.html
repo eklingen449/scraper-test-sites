@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparkle &amp; Co.</title>
+<meta name="claude:search" content="Fictional house cleaning company website used as a web-scraping test fixture. Content renders by script after a short delay: cleaning packages, prices, add-ons and FAQ, in purple.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Client-rendered page: the raw HTML has almost nothing in it. Everything below loads from data.json after ~1.5s. -->
+<header class="site-header">
+  <a class="brand" href="index.html">Sparkle &amp; Co.</a>
+  <a class="phone" id="hdr-phone" href="#"></a>
+</header>
+<div id="app"><div class="loading">Loading&hellip;</div></div>
+<footer class="site-footer" id="ftr"></footer>
+<script>
+  setTimeout(function(){
+    fetch('data.json').then(function(r){return r.json()}).then(function(d){
+      document.title = d.business + ' | House Cleaning Austin TX';
+      var digits = d.phone.replace(/\D/g,'');
+      var hp = document.getElementById('hdr-phone');
+      hp.textContent = d.phone; hp.href = 'tel:' + digits;
+      var pk = d.packages.map(function(p){
+        return '<div><h3>'+p.name+'</h3><div class="price">'+p.price+'</div><small>'+p.unit+'</small><p>'+p.desc+'</p></div>';
+      }).join('');
+      var faq = d.faq.map(function(f){return '<details><summary>'+f.q+'</summary><p>'+f.a+'</p></details>'}).join('');
+      document.getElementById('app').innerHTML =
+        '<h1>'+d.business+'</h1><p>'+d.tagline+'</p>'+
+        '<h2>Cleaning packages</h2><div class="pkg">'+pk+'</div>'+
+        '<p><strong>Recurring discounts:</strong> '+d.frequency+'</p>'+
+        '<h3>Add-ons</h3><ul>'+d.addons.map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul>'+
+        '<h2>FAQ</h2><div class="faq">'+faq+'</div>'+
+        '<p><a href="#book">Book online</a> or call <a href="tel:'+digits+'">'+d.phone+'</a></p>';
+      var s = d.social;
+      document.getElementById('ftr').innerHTML =
+        '<p>'+d.business+' &middot; '+d.address+' &middot; '+d.hours+'</p>'+
+        '<p><a href="mailto:'+d.email+'">'+d.email+'</a></p>'+
+        '<p><a href="'+s.facebook+'">Facebook</a><a href="'+s.instagram+'">Instagram</a><a href="'+s.tiktok+'">TikTok</a><a href="'+s.yelp+'">Read our Yelp reviews</a></p>';
+    });
+  }, 1500);
+</script>
+</body>
+</html>

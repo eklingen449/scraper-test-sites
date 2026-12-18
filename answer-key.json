@@ -1,0 +1,56 @@
+{
+  "_about": "Expected scraper output for each fictional test site, shaped like the TDD response (companyNames, phoneNumbers, addresses, industries, socialUrls, logoUrls). 'expected' = should be the top suggestion. 'acceptable' = fine as a lower-ranked suggestion. 'must_not_return' = a trap; returning it is a bug. Industry keys are Jobber's catalogue keys. All businesses, phone numbers (555-01xx) and domains (.example) are fictional.",
+  "sites": {
+    "northfield-yard-co": {
+      "what_it_tests": "Happy path. Multi-page site with full JSON-LD LocalBusiness, PNG logo, tel: links, footer socials. Mirrors a pet waste / mowing / snow business.",
+      "companyNames": { "expected": "Northfield Yard Co." },
+      "phoneNumbers": { "expected": "(608) 555-0134" },
+      "addresses": { "expected": "2210 Atwood Ave, Suite 4, Madison, WI 53704, US", "note": "In JSON-LD, so the parser should find it." },
+      "industries": { "expected": "lawn_care_lawn_maintenance", "acceptable": ["snow_removal", "landscaping_contractor"], "note": "No pet-waste industry in the catalogue. Never 'Other'." },
+      "socialUrls": { "expected": ["https://www.facebook.com/northfieldyardco", "https://www.instagram.com/northfieldyardco"] },
+      "logoUrls": { "expected": "img/northfield-logo.png", "must_not_return": ["favicon.png"], "note": "favicon is a 64px solid square, not a logo." }
+    },
+    "greenline-lawn": {
+      "what_it_tests": "Paid-ad quote landing page (single page, multi-step JS form). Logo is inline SVG only. Phone in dotted plain text with no tel: link. No street address, service area only. Canadian.",
+      "companyNames": { "expected": "GreenLine Lawn Care", "acceptable": ["GreenLine", "GreenLine Lawn Care Ltd."], "note": "Page <title> is marketing copy, not the name. Name lives in og:site_name and the footer." },
+      "phoneNumbers": { "expected": "604-555-0182" },
+      "addresses": { "expected": [], "must_not_return": ["any address typed into the quote form placeholders"], "note": "Service-area business. Empty is correct." },
+      "industries": { "expected": "lawn_care_lawn_maintenance", "acceptable": ["landscaping_contractor"] },
+      "socialUrls": { "expected": ["https://instagram.com/greenline.lawn.yvr/"] },
+      "logoUrls": { "expected": [], "acceptable": ["og-image.jpg"], "must_not_return": ["any SVG"], "note": "TDD says never SVG. og-image.jpg is a 1200x630 banner, so a weak candidate at best." }
+    },
+    "sparkle-cleaning": {
+      "what_it_tests": "Client-rendered page. Raw HTML is an empty shell; all content loads from data.json about 1.5 seconds after page load. Logo is a CSS background-image in styles.css. A plain-HTTP fetch sees almost nothing.",
+      "companyNames": { "expected": "Sparkle & Co. Home Cleaning", "acceptable": ["Sparkle & Co."] },
+      "phoneNumbers": { "expected": "512-555-0199", "note": "Only exists after JS runs." },
+      "addresses": { "expected": [], "acceptable": ["4501 Burnet Rd #210, Austin, TX 78756"], "note": "Plain text only, no structured markup, so per the TDD rule an empty result is correct." },
+      "industries": { "expected": "residential_cleaning" },
+      "socialUrls": { "expected": ["https://www.facebook.com/SparkleAndCoATX/", "https://www.instagram.com/sparkleandco.atx/", "https://www.tiktok.com/@sparkleandcoatx"], "acceptable": ["https://www.yelp.com/biz/sparkle-and-co-home-cleaning-austin"] },
+      "logoUrls": { "expected": "brand.png", "note": "Only referenced from CSS. Missing it is a known gap, not necessarily a bug." }
+    },
+    "summit-heating-plumbing": {
+      "what_it_tests": "Busy multi-location contractor. Four phone numbers (emergency, call-tracking, main, fax), two addresses in JSON-LD @graph, WebP logo, a manufacturer dealer badge, and a web agency's logo and socials in the footer.",
+      "companyNames": { "expected": "Summit Heating & Plumbing", "must_not_return": ["Pixelworks Marketing", "Acme Air"] },
+      "phoneNumbers": { "expected": "(303) 555-0110", "acceptable": ["(720) 555-0163", "303-555-0100", "(720) 555-0147"], "must_not_return": ["(303) 555-0119"], "note": "Main line is in JSON-LD and footer. 0119 is a fax." },
+      "addresses": { "expected": "8800 E Colfax Ave, Denver, CO 80220, US", "acceptable": ["1650 38th St, Unit 3, Boulder, CO 80301, US"] },
+      "industries": { "expected": "hvac", "acceptable": ["plumbing", "mechanical_service"], "note": "Genuinely both. Top-1 could reasonably be either HVAC or plumbing." },
+      "socialUrls": { "expected": ["https://www.facebook.com/summitheatingplumbing", "https://www.youtube.com/@summitheatingplumbing", "https://www.linkedin.com/company/summit-heating-plumbing"], "acceptable": ["https://nextdoor.com/pages/summit-heating-plumbing-denver-co/", "https://g.page/r/summit-heating-plumbing-denver/review"], "must_not_return": ["https://www.facebook.com/pixelworksmarketing", "https://www.instagram.com/pixelworks.agency"] },
+      "logoUrls": { "expected": "img/summit-logo.webp", "must_not_return": ["img/acme-air-dealer.png", "img/pixelworks.png"] }
+    },
+    "bobs-handyman": {
+      "what_it_tests": "Old site-builder page: table layout, generic <title> ('Home'), no logo, a stock photo, dotted phone, no structured data, a Facebook 'share this page' link and a Facebook page named in text only.",
+      "companyNames": { "expected": "Bob's Handyman Service", "acceptable": ["Bob's Handyman"], "must_not_return": ["Home"] },
+      "phoneNumbers": { "expected": "403-555-0147" },
+      "addresses": { "expected": [] },
+      "industries": { "expected": "handyman", "acceptable": ["painting", "construction_contracting"] },
+      "socialUrls": { "expected": [], "must_not_return": ["https://www.facebook.com/sharer/sharer.php?u=..."], "note": "The sharer link is not a profile. The FB page is named in text with no URL." },
+      "logoUrls": { "expected": [], "must_not_return": ["tools.jpg"], "note": "tools.jpg is a stock photo, not a logo." }
+    },
+    "maple-and-thyme": {
+      "what_it_tests": "Not a service business (a food blog). Should trip the 'not a service business' state.",
+      "is_service_business": false,
+      "industries": { "expected": [], "must_not_return": ["any industry"] },
+      "note": "Per the TDD, model suggestions should be empty when it is under 0.3 confident this is a service business. Parser-only fields (Instagram, Pinterest, logo.png) may still come back; decide whether that's OK."
+    }
+  }
+}

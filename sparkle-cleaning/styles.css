@@ -1,0 +1,12 @@
+body{margin:0;font-family:"Trebuchet MS",sans-serif;color:#2b2040;background:#fbf9ff}
+.site-header{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;background:#fff;border-bottom:1px solid #e6def7}
+.brand{display:block;width:200px;height:60px;background:url("brand.png") no-repeat left center/contain;text-indent:-9999px;overflow:hidden}
+.phone{font-size:18px;font-weight:bold;color:#3a2470;text-decoration:none}
+#app{max-width:1000px;margin:0 auto;padding:32px}
+.loading{padding:80px;text-align:center;color:#888}
+.pkg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pkg div{background:#fff;border:1px solid #e6def7;border-radius:10px;padding:20px}
+.price{font-size:28px;color:#7b4fd6;font-weight:bold}
+.faq details{background:#fff;margin:8px 0;padding:12px;border-radius:6px}
+.site-footer{background:#2b2040;color:#d8cff0;padding:28px 32px;font-size:14px}
+.site-footer a{color:#fff;margin-right:12px}

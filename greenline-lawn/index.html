@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a Lawn Care Quote in 60 Seconds | GreenLine</title>
+<meta name="claude:search" content="Fictional lawn care quote landing page used as a web-scraping test fixture. A multi-step instant quote form beside a list of benefits, in green and white. Resembles a paid-ad landing page for a local lawn company.">
+<meta name="description" content="Weekly lawn mowing, fertilizing and spring cleanups in Vancouver, Burnaby and the North Shore. Instant quote, no contracts.">
+<meta property="og:site_name" content="GreenLine Lawn Care">
+<meta property="og:image" content="og-image.jpg">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#13261b;background:#f4f8f5}
+  .bar{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:#fff}
+  .bar .call{font-weight:600}
+  .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;max-width:1100px;margin:40px auto;padding:0 24px}
+  h1{font-size:44px;line-height:1.1;margin:0 0 16px}
+  .ticks li{margin:8px 0}
+  .quote{background:#fff;border-radius:12px;padding:28px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+  .step{display:none}.step.active{display:block}
+  .opt{display:block;border:2px solid #d6e5db;border-radius:8px;padding:14px;margin:8px 0;cursor:pointer}
+  .opt input{margin-right:8px}
+  input[type=text],input[type=email],input[type=tel]{width:100%;padding:12px;margin:6px 0;border:1px solid #bbb;border-radius:6px}
+  .next{background:#1d7a46;color:#fff;border:0;border-radius:6px;padding:14px 24px;font-size:16px;margin-top:12px;cursor:pointer}
+  .progress{height:6px;background:#e3ece6;border-radius:3px;margin-bottom:20px}
+  .progress div{height:6px;background:#1d7a46;border-radius:3px;width:25%}
+  .areas{max-width:1100px;margin:0 auto 40px;padding:0 24px}
+  footer{text-align:center;padding:24px;font-size:13px;color:#4a5d51}
+</style>
+</head>
+<body>
+<div class="bar">
+  <!-- logo is inline SVG only, no raster file -->
+  <svg width="180" height="40" viewBox="0 0 180 40" role="img" aria-label="GreenLine">
+    <rect width="40" height="40" rx="8" fill="#1d7a46"/>
+    <path d="M10 30 Q20 5 30 30" stroke="#fff" stroke-width="4" fill="none"/>
+    <text x="50" y="28" font-size="22" font-weight="700" fill="#13261b">GreenLine</text>
+  </svg>
+  <span class="call">Questions? Call or text 604.555.0182</span>
+</div>
+
+<div class="wrap">
+  <div>
+    <h1>Your lawn, handled. Instant quote in 60 seconds.</h1>
+    <ul class="ticks">
+      <li>&#10003; Weekly mowing from $39/visit</li>
+      <li>&#10003; 5-step fertilizer &amp; weed control program</li>
+      <li>&#10003; Spring &amp; fall cleanups, hedge trimming</li>
+      <li>&#10003; No contracts. Pause or cancel anytime.</li>
+      <li>&#10003; 4.9 stars from 380+ neighbours</li>
+    </ul>
+  </div>
+
+  <div class="quote">
+    <div class="progress"><div id="bar"></div></div>
+    <form id="q" onsubmit="event.preventDefault()">
+      <div class="step active" data-step="1">
+        <h3>What do you need?</h3>
+        <label class="opt"><input type="checkbox" name="svc" value="mowing">Weekly Lawn Mowing</label>
+        <label class="opt"><input type="checkbox" name="svc" value="fert">Fertilizing &amp; Weed Control</label>
+        <label class="opt"><input type="checkbox" name="svc" value="cleanup">Spring / Fall Cleanup</label>
+        <label class="opt"><input type="checkbox" name="svc" value="hedge">Hedge &amp; Shrub Trimming</label>
+        <label class="opt"><input type="checkbox" name="svc" value="aeration">Aeration</label>
+        <button class="next" type="button" onclick="go(2)">Next</button>
+      </div>
+      <div class="step" data-step="2">
+        <h3>How big is your lawn?</h3>
+        <label class="opt"><input type="radio" name="size" value="s">Small (townhouse / under 2,000 sq ft)</label>
+        <label class="opt"><input type="radio" name="size" value="m">Medium (2,000&ndash;5,000 sq ft)</label>
+        <label class="opt"><input type="radio" name="size" value="l">Large (5,000+ sq ft)</label>
+        <button class="next" type="button" onclick="go(3)">Next</button>
+      </div>
+      <div class="step" data-step="3">
+        <h3>Where's the property?</h3>
+        <input type="text" name="address" placeholder="Street address">
+        <input type="text" name="postal" placeholder="Postal code (e.g. V5K 0A1)">
+        <button class="next" type="button" onclick="go(4)">Next</button>
+      </div>
+      <div class="step" data-step="4">
+        <h3>Where should we send your quote?</h3>
+        <input type="text" name="name" placeholder="Full name">
+        <input type="email" name="email" placeholder="Email">
+        <input type="tel" name="phone" placeholder="Mobile">
+        <button class="next" type="button" onclick="done()">See my price</button>
+      </div>
+      <div class="step" data-step="5"><h3>Thanks! Your quote is on its way.</h3></div>
+    </form>
+  </div>
+</div>
+
+<section class="areas">
+  <h2>Proudly serving</h2>
+  <p>Vancouver &bull; Burnaby &bull; North Vancouver &bull; West Vancouver &bull; New Westminster</p>
+</section>
+
+<footer>
+  &copy; 2026 GreenLine Lawn Care Ltd. &middot; Licensed &amp; insured in BC &middot;
+  <a href="https://instagram.com/greenline.lawn.yvr/">@greenline.lawn.yvr</a> &middot;
+  <a href="#privacy">Privacy</a>
+</footer>
+
+<script>
+  function go(n){
+    document.querySelectorAll('.step').forEach(s=>s.classList.toggle('active',+s.dataset.step===n));
+    document.getElementById('bar').style.width=(n*25)+'%';
+  }
+  function done(){ go(5); }
+</script>
+</body>
+</html>

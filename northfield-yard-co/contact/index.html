@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Quote | Northfield Yard Co.</title>
+<meta name="claude:search" content="Free quote request form for a fictional yard care company used as a scraping test fixture.">
+<link rel="icon" href="../favicon.png">
+<style>
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;line-height:1.5}
+  header{display:flex;align-items:center;justify-content:space-between;padding:12px 32px;border-bottom:4px solid #2f6b3a}
+  header img{height:56px}
+  nav a{margin-left:20px;color:#2f6b3a;font-weight:bold;text-decoration:none}
+  main{max-width:640px;margin:0 auto;padding:32px}
+  label{display:block;margin-top:14px;font-weight:bold}
+  input,select,textarea{width:100%;padding:10px;margin-top:4px;box-sizing:border-box}
+  button{margin-top:20px;background:#f2c14e;border:0;padding:14px 28px;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <a href="../index.html"><img src="../img/northfield-logo.png" alt="Northfield Yard Co. logo"></a>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../services/index.html">Services</a>
+    <a href="index.html">Free Quote</a>
+  </nav>
+</header>
+<main>
+  <h1>Get a free quote</h1>
+  <p>We reply within one business day. Prefer to talk? Call <a href="tel:+16085550134">(608) 555-0134</a>.</p>
+  <p>We currently serve Madison, Monona, Middleton, Fitchburg and Sun Prairie.</p>
+  <form onsubmit="event.preventDefault();this.innerHTML='<p><strong>Thanks! We\'ll be in touch.</strong></p>'">
+    <label>First name <input name="first_name" required></label>
+    <label>Last name <input name="last_name" required></label>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Phone <input type="tel" name="phone"></label>
+    <label>Service address <input name="address" required></label>
+    <label>Which services?
+      <select name="service" multiple size="4">
+        <option>Pet Waste Removal</option>
+        <option>Lawn Mowing</option>
+        <option>Core Aeration &amp; Overseeding</option>
+        <option>Snow Shoveling</option>
+      </select>
+    </label>
+    <label>How many dogs? <input type="number" name="dogs" min="0" max="10"></label>
+    <label>Anything else we should know? <textarea name="notes" rows="4"></textarea></label>
+    <button type="submit">Send my request</button>
+  </form>
+</main>
+</body>
+</html>
